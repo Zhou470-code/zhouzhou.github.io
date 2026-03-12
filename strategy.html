@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游攻略 - 青海旅游网</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif; 
+            color: #212529; 
+            line-height: 1.8;
+            background-color: #f8f9fa;
+        }
+        /* 导航栏优化 - 渐变背景+下划线动效 */
+        .navbar { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand { 
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .nav-link { 
+            color: #fff !important;
+            margin: 0 8px;
+            padding: 8px 0;
+            position: relative;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #f4a261;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: #f4a261 !important; 
+        }
+        /* 板块标题优化 - 增强视觉感 */
+        .section-title { 
+            text-align: center; 
+            margin: 60px 0 50px; 
+            color: #0077b6; 
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .section-title::after { 
+            content: ""; 
+            display: block; 
+            width: 80px; 
+            height: 3px; 
+            background-color: #f4a261; 
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        /* 子标题优化 - 图标+配色+间距 */
+        .sub-title {
+            color: #0077b6;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .sub-title i {
+            color: #f4a261;
+            font-size: 1.3rem;
+        }
+        /* 最佳旅游时间模块优化 */
+        .time-module {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 50px;
+        }
+        .time-text {
+            color: #495057;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            max-width: 900px;
+            margin: 0 auto;
+            letter-spacing: 0.2px;
+        }
+        /* 行程卡片核心美化 */
+        .card { 
+            border: none; 
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+            margin-bottom: 30px; 
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        /* 行程/注意事项卡片区分色 */
+        .trip-card { border-top: 8px solid #0077b6; }
+        .tips-card { border-top: 8px solid #f4a261; }
+        
+        .card:hover { 
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        /* 卡片内容优化 */
+        .card-body {
+            padding: 30px;
+        }
+        .card-title { 
+            color: #0077b6; 
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tips-card .card-title { color: #f4a261; }
+        
+        .card-title i {
+            font-size: 1.2rem;
+        }
+        .card-text, .card ul {
+            color: #495057;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            letter-spacing: 0.2px;
+        }
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 5px;
+        }
+        .card ul li strong {
+            color: #212529;
+        }
+        /* 页脚优化 - 渐变+圆角+间距 */
+        footer { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            color: #fff; 
+            padding: 50px 0 20px; 
+            margin-top: 70px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer-link { 
+            color: #f8f9fa !important; 
+            text-decoration: none; 
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover { 
+            color: #f4a261 !important; 
+            text-decoration: underline;
+        }
+        footer h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        footer p, footer li {
+            font-size: 0.95rem;
+            color: #e9ecef;
+        }
+        /* 返回顶部按钮优化 - 圆形渐变 */
+        #backToTop {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            border: none;
+        }
+        img { object-fit: cover; max-width: 100%; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fa fa-globe"></i> 青海旅游网</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="overview.html">青海概况</a></li>
+                <li class="nav-item"><a class="nav-link" href="scenic.html">景点景区</a></li>
+                <li class="nav-item"><a class="nav-link" href="food.html">特色美食</a></li>
+                <li class="nav-item"><a class="nav-link" href="culture.html">民俗文化</a></li>
+                <li class="nav-item"><a class="nav-link" href="traffic.html">交通指南</a></li>
+                <li class="nav-item"><a class="nav-link active" href="strategy.html">旅游攻略</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-5">
+    <h2 class="section-title">旅游攻略</h2>
+    
+    <!-- 最佳旅游时间 -->
+    <div class="row mb-5">
+        <div class="col-md-12 time-module">
+            <h4 class="sub-title"><i class="fa fa-calendar"></i> 最佳旅游时间</h4>
+            <p class="lead text-center time-text">青海最佳旅游时间为每年6-9月，此时气候凉爽，草原翠绿，油菜花盛开，是欣赏自然风光的最佳时节；10-5月气候寒冷，部分景区封闭，但可体验冰雪景观和藏历新年等民俗活动。</p>
+        </div>
+    </div>
+    
+    <!-- 经典行程推荐 -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-12">
+            <h4 class="sub-title"><i class="fa fa-map-route"></i> 经典行程推荐</h4>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm trip-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-clock-o"></i> 3日短线游（西宁周边）</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>D1：</strong>西宁 → 塔尔寺 → 青海湖（宿青海湖）</li>
+                        <li><strong>D2：</strong>青海湖日出 → 茶卡盐湖 → 黑马河（宿黑马河）</li>
+                        <li><strong>D3：</strong>黑马河 → 金银滩草原 → 西宁</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm trip-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-road"></i> 7日深度游（青海大环线）</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>D1：</strong>西宁 → 塔尔寺 → 拉脊山 → 青海湖（宿青海湖）</li>
+                        <li><strong>D2：</strong>青海湖 → 茶卡盐湖 → 柴达木盆地（宿大柴旦）</li>
+                        <li><strong>D3：</strong>大柴旦 → 翡翠湖 → 雅丹地貌 → 敦煌（宿敦煌）</li>
+                        <li><strong>D4：</strong>敦煌 → 莫高窟 → 鸣沙山月牙泉（宿敦煌）</li>
+                        <li><strong>D5：</strong>敦煌 → 嘉峪关 → 张掖七彩丹霞（宿张掖）</li>
+                        <li><strong>D6：</strong>张掖 → 祁连山大草原 → 门源油菜花（宿门源）</li>
+                        <li><strong>D7：</strong>门源 → 西宁</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 出行注意事项 -->
+    <div class="row g-4">
+        <div class="col-md-12">
+            <h4 class="sub-title"><i class="fa fa-lightbulb-o"></i> 出行注意事项</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm tips-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-heartbeat"></i> 高原反应</h5>
+                    <p class="card-text">青海平均海拔3000米以上，初到高原可能会有轻微高反，建议提前服用抗高反药物，避免剧烈运动，多喝水，不要饮酒。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm tips-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-sun-o"></i> 气候与着装</h5>
+                    <p class="card-text">青海昼夜温差大，紫外线强，建议携带防晒用品、保暖衣物和舒适的徒步鞋，夏季也要准备外套。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm tips-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-handshake-o"></i> 民俗与礼仪</h5>
+                    <p class="card-text">进入寺庙需脱帽，禁止拍照；尊重少数民族风俗习惯，避免在藏区谈论敏感话题；品尝美食时可适当夸赞，表达友好。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5><i class="fa fa-globe"></i> 青海旅游网</h5>
+                <p>大美青海，净美天堂</p>
+                <p>© 2026 毕业设计作品</p>
+            </div>
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5>快速链接</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">首页</a></li>
+                    <li><a href="scenic.html" class="footer-link">景点景区</a></li>
+                    <li><a href="food.html" class="footer-link">特色美食</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>开发者信息</h5>
+                <ul class="list-unstyled">
+                    <li>冶军（2332101045）</li>
+                    <li>周杰（2332101036）</li>
+                    <li>指导老师：叶子</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="bg-white opacity-25 mt-4">
+        <div class="text-center">
+            <p>基于响应式设计的青海旅游门户网站建设</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.onscroll = function() {
+        let backBtn = document.getElementById("backToTop");
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            backBtn.style.display = "flex";
+        } else {
+            backBtn.style.display = "none";
+        }
+    };
+    function scrollToTop() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+    let backBtn = document.createElement("button");
+    backBtn.id = "backToTop";
+    backBtn.className = "btn btn-primary fixed-bottom mb-4 me-4";
+    backBtn.innerHTML = "<i class='fa fa-arrow-up'></i>";
+    backBtn.onclick = scrollToTop;
+    document.body.appendChild(backBtn);
+</script>
+</body>
+</html>
