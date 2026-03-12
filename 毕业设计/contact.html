@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 青海旅游网</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif; 
+            color: #212529; 
+            line-height: 1.8;
+            background-color: #f8f9fa;
+        }
+        /* 导航栏优化 - 渐变背景+下划线动效 */
+        .navbar { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand { 
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .nav-link { 
+            color: #fff !important;
+            margin: 0 8px;
+            padding: 8px 0;
+            position: relative;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #f4a261;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: #f4a261 !important; 
+        }
+        /* 板块标题优化 - 增强视觉感 */
+        .section-title { 
+            text-align: center; 
+            margin: 60px 0 50px; 
+            color: #0077b6; 
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .section-title::after { 
+            content: ""; 
+            display: block; 
+            width: 80px; 
+            height: 3px; 
+            background-color: #f4a261; 
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        /* 卡片核心美化 */
+        .card { 
+            border: none; 
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+            margin-bottom: 30px; 
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        /* 表单/联系方式卡片区分色 */
+        .form-card { border-top: 8px solid #0077b6; }
+        .contact-card { border-top: 8px solid #f4a261; }
+        
+        .card:hover { 
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        /* 卡片内容优化 */
+        .card-body {
+            padding: 35px;
+        }
+        .card-title { 
+            color: #0077b6; 
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-card .card-title { color: #f4a261; }
+        
+        .card-title i {
+            font-size: 1.3rem;
+        }
+        /* 表单样式优化 */
+        .form-label {
+            color: #495057;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #0077b6;
+            box-shadow: 0 0 0 0.25rem rgba(0, 119, 182, 0.15);
+            outline: none;
+        }
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+        /* 提交按钮优化 */
+        .submit-btn {
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #006699 0%, #0085b3 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.2);
+        }
+        /* 联系方式列表优化 */
+        .contact-list li {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #495057;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .contact-list li i {
+            color: #0077b6;
+            font-size: 1.2rem;
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+        .contact-list li strong {
+            color: #212529;
+        }
+        .work-time {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        .work-time h6 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+        .work-time p {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+        /* 成功提示框样式 */
+        .success-alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #28a745;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease, top 0.3s ease;
+        }
+        .success-alert.show {
+            opacity: 1;
+            top: 30px;
+        }
+        /* 页脚优化 - 渐变+圆角+间距 */
+        footer { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            color: #fff; 
+            padding: 50px 0 20px; 
+            margin-top: 70px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer-link { 
+            color: #f8f9fa !important; 
+            text-decoration: none; 
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover { 
+            color: #f4a261 !important; 
+            text-decoration: underline;
+        }
+        footer h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        footer p, footer li {
+            font-size: 0.95rem;
+            color: #e9ecef;
+        }
+        /* 返回顶部按钮优化 - 圆形渐变 */
+        #backToTop {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            border: none;
+        }
+        img { object-fit: cover; max-width: 100%; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fa fa-globe"></i> 青海旅游网</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="overview.html">青海概况</a></li>
+                <li class="nav-item"><a class="nav-link" href="scenic.html">景点景区</a></li>
+                <li class="nav-item"><a class="nav-link" href="food.html">特色美食</a></li>
+                <li class="nav-item"><a class="nav-link" href="culture.html">民俗文化</a></li>
+                <li class="nav-item"><a class="nav-link" href="traffic.html">交通指南</a></li>
+                <li class="nav-item"><a class="nav-link" href="strategy.html">旅游攻略</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 成功提示框 -->
+<div class="success-alert" id="successAlert">
+    <i class="fa fa-check-circle me-2"></i> 留言提交成功！我们会尽快回复您
+</div>
+
+<section class="container py-5">
+    <h2 class="section-title">联系我们</h2>
+    <div class="row g-4">
+        <!-- 在线留言表单 -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm form-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-paper-plane"></i> 在线留言</h5>
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label for="name" class="form-label">姓名</label>
+                            <input type="text" class="form-control" id="name" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="form-label">邮箱</label>
+                            <input type="email" class="form-control" id="email" placeholder="请输入您的邮箱" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="form-label">电话</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="请输入您的联系电话" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">留言内容</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="请输入您的留言或建议" required></textarea>
+                        </div>
+                        <button type="submit" class="btn submit-btn w-100">提交留言</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 联系方式 -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm contact-card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fa fa-phone-square"></i> 联系方式</h5>
+                    <ul class="list-unstyled contact-list">
+                        <li>
+                            <i class="fa fa-map-marker"></i>
+                            <span><strong>地址：</strong>青海省西宁市城西区五四西路1号</span>
+                        </li>
+                        <li>
+                            <i class="fa fa-phone"></i>
+                            <span><strong>电话：</strong>0971-12345678</span>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope"></i>
+                            <span><strong>邮箱：</strong>contact@qinghai-tour.com</span>
+                        </li>
+                        <li>
+                            <i class="fa fa-weixin"></i>
+                            <span><strong>微信公众号：</strong>青海旅游网</span>
+                        </li>
+                        <li>
+                            <i class="fa fa-weibo"></i>
+                            <span><strong>微博：</strong>@青海旅游网官方</span>
+                        </li>
+                    </ul>
+                    <div class="work-time">
+                        <h6>工作时间：</h6>
+                        <p>周一至周日 9:00-18:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5><i class="fa fa-globe"></i> 青海旅游网</h5>
+                <p>大美青海，净美天堂</p>
+                <p>© 2026 毕业设计作品</p>
+            </div>
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5>快速链接</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">首页</a></li>
+                    <li><a href="scenic.html" class="footer-link">景点景区</a></li>
+                    <li><a href="food.html" class="footer-link">特色美食</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>开发者信息</h5>
+                <ul class="list-unstyled">
+                    <li>冶军（2332101045）</li>
+                    <li>周杰（2332101036）</li>
+                    <li>指导老师：叶子</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="bg-white opacity-25 mt-4">
+        <div class="text-center">
+            <p>基于响应式设计的青海旅游门户网站建设</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 返回顶部按钮逻辑
+    window.onscroll = function() {
+        let backBtn = document.getElementById("backToTop");
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            backBtn.style.display = "flex";
+        } else {
+            backBtn.style.display = "none";
+        }
+    };
+    function scrollToTop() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+    let backBtn = document.createElement("button");
+    backBtn.id = "backToTop";
+    backBtn.className = "btn btn-primary fixed-bottom mb-4 me-4";
+    backBtn.innerHTML = "<i class='fa fa-arrow-up'></i>";
+    backBtn.onclick = scrollToTop;
+    document.body.appendChild(backBtn);
+
+    // 表单提交逻辑
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        // 阻止表单默认提交行为
+        e.preventDefault();
+        
+        // 获取成功提示框元素
+        const successAlert = document.getElementById('successAlert');
+        
+        // 显示成功提示
+        successAlert.classList.add('show');
+        
+        // 3秒后隐藏提示框
+        setTimeout(() => {
+            successAlert.classList.remove('show');
+        }, 3000);
+        
+        // 重置表单
+        this.reset();
+    });
+</script>
+</body>
+</html>

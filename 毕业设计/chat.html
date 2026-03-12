@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服 - 青海旅游网</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background: #f5f7fa;
+            padding-top: 70px;
+        }
+        .chat-wrap {
+            max-width: 700px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .chat-head {
+            background: #0077b6;
+            color: #fff;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .chat-body {
+            height: 500px;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fafcff;
+        }
+        .msg {
+            margin-bottom: 12px;
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        .msg-bot {
+            background: #e9f5ff;
+            color: #222;
+        }
+        .msg-user {
+            background: #0077b6;
+            color: #fff;
+            margin-left: auto;
+        }
+        .chat-input {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid #eee;
+        }
+        .chat-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            padding: 10px 16px;
+            outline: none;
+        }
+        .chat-input button {
+            margin-left: 8px;
+            border-radius: 24px;
+            padding: 0 20px;
+            background: #0077b6;
+            color: #fff;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 导航 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">青海旅游网</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+        <li class="nav-item"><a class="nav-link active" href="chat.html">智能客服</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 客服聊天框 -->
+<div class="container">
+  <div class="chat-wrap">
+    <div class="chat-head">青海旅游智能客服</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input">
+      <input type="text" id="msg" placeholder="请问青海旅游相关问题...">
+      <button onclick="send()">发送</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatBody = document.getElementById('chatBody');
+  const msgInput = document.getElementById('msg');
+
+  // 初始欢迎语
+  addMsg('你好！我是青海旅游AI客服，有什么可以帮你？', false);
+
+  const qa = [
+    { q:'你好', a:'你好！' },
+    { q:'青海有什么景点', a:'青海湖、茶卡盐湖、塔尔寺、卓尔山、门源油菜花等。' },
+    { q:'茶卡盐湖', a:'天空之镜，晴天拍照超美，建议穿浅色系衣服。' },
+    { q:'青海湖', a:'中国最大内陆湖，7-8月油菜花开最美。' },
+    { q:'塔尔寺', a:'藏传佛教寺院，有酥油花、壁画、堆绣三绝。' },
+    { q:'美食', a:'手抓羊肉、酿皮、牦牛肉、青海老酸奶。' },
+    { q:'什么时候去最好', a:'6-8月气候最舒服，景色最美。' },
+    { q:'天气', a:'昼夜温差大，紫外线强，一定要带外套和防晒。' }
+  ];
+
+  function addMsg(text, isUser) {
+    const div = document.createElement('div');
+    div.className = isUser ? 'msg msg-user' : 'msg msg-bot';
+    div.innerText = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function getAnswer(text) {
+    for (let item of qa) {
+      if (text.includes(item.q)) return item.a;
+    }
+    return '我暂时不清楚哦，可以问我：景点、茶卡盐湖、青海湖、美食、天气等。';
+  }
+
+  function send() {
+    const text = msgInput.value.trim();
+    if (!text) return;
+    addMsg(text, true);
+    msgInput.value = '';
+    setTimeout(() => addMsg(getAnswer(text), false), 500);
+  }
+
+  msgInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') send();
+  });
+</script>
+
+</body>
+</html>

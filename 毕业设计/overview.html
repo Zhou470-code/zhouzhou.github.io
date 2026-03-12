@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青海概况 - 青海旅游网</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif; 
+            color: #212529; 
+            line-height: 1.8; /* 行高更舒展，提升可读性 */
+            background-color: #f8f9fa;
+        }
+        /* 导航栏优化 - 渐变背景+阴影 */
+        .navbar { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand { 
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .nav-link { 
+            color: #fff !important;
+            margin: 0 8px;
+            padding: 8px 0;
+            position: relative;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #f4a261;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active { 
+            color: #f4a261 !important; 
+        }
+        /* 板块标题优化 - 双线条装饰 */
+        .section-title { 
+            text-align: center; 
+            margin: 60px 0 50px; 
+            color: #0077b6; 
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .section-title::after { 
+            content: ""; 
+            display: block; 
+            width: 80px; 
+            height: 3px; 
+            background-color: #f4a261; 
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        /* 内容模块优化 - 背景卡片+间距调整 */
+        .content-module {
+            background-color: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        /* 小标题优化 - 图标+颜色+间距 */
+        .content-module h4 {
+            color: #0077b6;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-module h4 i {
+            color: #f4a261;
+            font-size: 1.2rem;
+        }
+        /* 正文优化 - 字间距+颜色+行高 */
+        .content-module p {
+            color: #495057;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            letter-spacing: 0.2px;
+        }
+        /* 图片美化 - 双层边框+圆角+阴影 */
+        .content-img {
+            border-radius: 12px;
+            /* 双层边框：外层浅蓝透明+内层暖金 */
+            border: 4px solid #e9ecef;
+            box-shadow: 0 0 0 8px rgba(0, 119, 182, 0.1), 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .content-img:hover {
+            transform: scale(1.02); /* 轻微放大，增加交互感 */
+        }
+        /* 页脚优化 - 渐变背景+圆角+间距 */
+        footer { 
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            color: #fff; 
+            padding: 50px 0 20px; 
+            margin-top: 70px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer-link { 
+            color: #f8f9fa !important; 
+            text-decoration: none; 
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover { 
+            color: #f4a261 !important; 
+            text-decoration: underline;
+        }
+        footer h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        footer p, footer li {
+            font-size: 0.95rem;
+            color: #e9ecef;
+        }
+        img { object-fit: cover; max-width: 100%; }
+        /* 返回顶部按钮优化 */
+        #backToTop {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+            background: linear-gradient(90deg, #0077b6 0%, #0096c7 100%);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fa fa-globe"></i> 青海旅游网</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                
+                <li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="overview.html">青海概况</a></li>
+                <li class="nav-item"><a class="nav-link" href="scenic.html">景点景区</a></li>
+                <li class="nav-item"><a class="nav-link" href="food.html">特色美食</a></li>
+                <li class="nav-item"><a class="nav-link" href="culture.html">民俗文化</a></li>
+                <li class="nav-item"><a class="nav-link" href="traffic.html">交通指南</a></li>
+                <li class="nav-item"><a class="nav-link" href="strategy.html">旅游攻略</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-5">
+    <h2 class="section-title">青海概况</h2>
+    
+    <!-- 地理位置模块 -->
+    <div class="row align-items-center content-module">
+        <div class="col-md-6">
+            <h4><i class="fa fa-map-marker"></i> 地理位置与行政区划</h4>
+            <p>青海省位于中国西部，青藏高原东北部，介于东经89°35′—103°04′，北纬31°36′—39°19′之间。全省总面积72.23万平方公里，占全国总面积的7.5%，居全国第4位。</p>
+            <p>青海辖2个地级市、6个自治州，分别是西宁市、海东市、海北藏族自治州、黄南藏族自治州、海南藏族自治州、果洛藏族自治州、玉树藏族自治州、海西蒙古族藏族自治州。</p>
+        </div>
+        <div class="col-md-6">
+            <img src="img/qinghai-map.jpg" class="img-fluid content-img" alt="青海省地图">
+        </div>
+    </div>
+
+    <!-- 自然环境模块 -->
+    <div class="row align-items-center content-module flex-md-row-reverse">
+        <div class="col-md-6">
+            <h4><i class="fa fa-tree"></i> 自然环境与生态</h4>
+            <p>青海是长江、黄河、澜沧江的发源地，被誉为“三江源”“中华水塔”，是中国重要的生态安全屏障。境内有青海湖（中国最大内陆咸水湖）、茶卡盐湖、祁连山草原等独特自然景观。</p>
+            <p>全省平均海拔3000米以上，属于高原大陆性气候，日照时间长，昼夜温差大，冬季漫长寒冷，夏季短促凉爽。</p>
+        </div>
+        <div class="col-md-6">
+            <img src="img/qinghai-nature.jpg" class="img-fluid content-img" alt="青海自然景观">
+        </div>
+    </div>
+
+    <!-- 历史文化模块 -->
+    <div class="row align-items-center content-module">
+        <div class="col-md-6">
+            <h4><i class="fa fa-users"></i> 历史文化与民族</h4>
+            <p>青海历史悠久，是古丝绸之路南线和唐蕃古道的重要通道，多民族聚居，有汉族、藏族、回族、土族、撒拉族、蒙古族等56个民族，其中少数民族人口占全省总人口的49.47%。</p>
+            <p>各民族在长期融合中形成了独特的民俗文化，如藏传佛教艺术、回族花儿、土族安召舞等，是中华文化的重要组成部分。</p>
+        </div>
+        <div class="col-md-6">
+            <img src="img/qinghai-culture.jpg" class="img-fluid content-img" alt="青海民族文化">
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5><i class="fa fa-globe"></i> 青海旅游网</h5>
+                <p>大美青海，净美天堂</p>
+                <p>© 2026 毕业设计作品</p>
+            </div>
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5>快速链接</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">首页</a></li>
+                    <li><a href="scenic.html" class="footer-link">景点景区</a></li>
+                    <li><a href="food.html" class="footer-link">特色美食</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>开发者信息</h5>
+                <ul class="list-unstyled">
+                    <li>冶军（2332101045）</li>
+                    <li>周杰（2332101036）</li>
+                    <li>指导老师：叶子</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="bg-white opacity-25 mt-4">
+        <div class="text-center">
+            <p>基于响应式设计的青海旅游门户网站建设</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.onscroll = function() {
+        let backBtn = document.getElementById("backToTop");
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            backBtn.style.display = "flex";
+        } else {
+            backBtn.style.display = "none";
+        }
+    };
+    function scrollToTop() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+    let backBtn = document.createElement("button");
+    backBtn.id = "backToTop";
+    backBtn.className = "btn btn-primary fixed-bottom mb-4 me-4";
+    backBtn.innerHTML = "<i class='fa fa-arrow-up'></i>";
+    backBtn.onclick = scrollToTop;
+    document.body.appendChild(backBtn);
+</script>
+</body>
+</html>
